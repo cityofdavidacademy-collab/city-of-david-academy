@@ -16,17 +16,12 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script defer src="https://js.paystack.co/v2/inline.js"></script>
 <style>:root{--bg:#f3f6fb;--card:#fff;--tx:#0b1c4d;--mut:#6b7a96;--pri:#12327f;--acc:#8b1538;--gold:#cfa95c;--side:#0b1c4d;--ok:#12a150;--bad:#e5313d;--bd:#e3e9f4}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}#loginBox{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0b1c4d,#12327f 60%,#8b1538);padding:16px}.lbox{background:#fff;color:#0b1c4d;border-radius:20px;padding:32px;width:min(400px,100%);text-align:center;box-shadow:0 20px 60px #0006}.lbox img{width:180px;height:180px;object-fit:contain;display:block;margin:0 auto 10px}.lbox small{color:#8b1538;font-weight:600}input,select,textarea,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);width:100%;margin:5px 0;background:var(--card);color:var(--tx)}.lbox input{background:#fff;color:#0b1c4d}button{background:var(--pri);color:#fff;border:0;cursor:pointer;font-weight:600;width:auto}button.s{background:var(--acc);color:#fff}button.g{background:transparent;color:var(--pri);border:1px solid var(--pri)}.pw{position:relative}.pw input{padding-right:44px}.pw span{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;user-select:none;font-size:18px}.flink{display:block;margin-top:8px;font-size:13px;color:#12327f;cursor:pointer;text-decoration:underline}#appBox{display:none;grid-template-columns:240px minmax(0,1fr);min-height:100vh}aside{background:var(--side);color:#fff;padding:16px;position:sticky;top:0;height:100vh;overflow:auto}aside img{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto 6px}aside h4{text-align:center;margin:0 0 14px;font-size:13px;color:var(--gold)}aside a{display:block;padding:10px 12px;border-radius:10px;color:#cfd9ee;cursor:pointer;margin:2px 0}aside a:hover,aside a.on{background:#fff2;color:#fff}main{padding:20px;min-width:0;overflow:hidden}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.top h2{margin:0}.top>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.top button{margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;min-width:0}.stat b{font-size:24px;display:block}.stat span{color:var(--mut);font-size:13px}.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.pic{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);background:#ccd}table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.red{color:var(--bad);font-weight:700}.green{color:var(--ok);font-weight:700}.tag{padding:3px 10px;border-radius:20px;font-size:12px;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.row>button{flex:0 0 auto}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{margin:0}#menu{display:none;margin:0}#ov{display:none}.sd{display:grid;grid-template-columns:270px minmax(0,1fr) 310px;gap:16px;align-items:start}.sd2{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}.sd>.card,.sd2>.card{margin:0}.mut{color:var(--mut);margin:2px 0;font-size:13px}.sdp{text-align:center;padding:26px 18px}.sdp .ph{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 0 0 7px #cfa95c29,0 12px 30px #00000047;background:var(--bd)}.sdp h2{margin:18px 0 4px;font-size:22px;letter-spacing:.3px}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.trio div{border:1px solid var(--bd);border-radius:12px;padding:10px 4px}.trio span{display:block;font-size:11px;color:var(--mut)}.trio b{font-size:18px}.fb{margin-top:14px;text-align:left}.fb small{color:var(--mut)}.bar{height:6px;border-radius:6px;background:var(--bd);margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}.sdtabs{display:flex;gap:24px;border-bottom:1px solid var(--bd);margin-bottom:6px;overflow-x:auto}.sdtabs a{padding:8px 0 11px;cursor:pointer;color:var(--mut);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}.sdtabs a.on{color:var(--pri);border-color:var(--pri)}.sdm{padding:18px 22px}.sdm .card{background:transparent;border:0;border-top:1px solid var(--bd);border-radius:0;padding:16px 0;margin:0}.sdm .card:first-child{border-top:0}.sdm h3,.sdm h4,.rc h4{margin:0 0 10px;font-size:14px;color:var(--pri);letter-spacing:.3px}.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.sum p{line-height:1.9;margin:0}.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.pf div{padding:10px 12px;border-radius:10px;background:var(--bg);overflow-wrap:anywhere}.pf span{display:block;font-size:12px;color:var(--mut)}.rc .card{margin-bottom:16px}.rc h5{margin:12px 0 8px;font-size:12px;color:var(--mut);font-weight:600}.rc h5:first-of-type{margin-top:0}.ev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border-left:3px solid var(--k);margin-bottom:7px;font-size:14px}.ev small{display:block;color:var(--mut)}.ev .dt{font-size:12px;color:var(--mut);white-space:nowrap}.sj{display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;background:var(--bg);border-left:3px solid var(--gold);margin-bottom:7px;font-size:14px}@media(max-width:1100px){.sd{grid-template-columns:260px minmax(0,1fr)}.sd .rc{grid-column:1/-1}}@media(max-width:800px){#appBox{grid-template-columns:minmax(0,1fr)}aside{position:fixed;left:-270px;top:0;width:250px;z-index:30;transition:left .2s;padding-top:calc(16px + env(safe-area-inset-top,0px))}aside.open{left:0}aside.open+#ov{display:block;position:fixed;inset:0;background:#0007;z-index:20}#menu{display:inline-block}main{padding:10px 12px calc(16px + env(safe-area-inset-bottom,0px))}.top{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0;margin-bottom:10px;flex-wrap:wrap}.top h2{font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;order:1}#menu{order:0}.top>div{order:2}input,select,textarea{font-size:16px}button{min-height:40px}.card{padding:14px;border-radius:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat b{font-size:20px}table{font-size:13px}td,th{padding:7px 6px}.row>*{min-width:100%}.row>button{flex:1 1 auto}.sd,.sd2{grid-template-columns:minmax(0,1fr)}.sdm{padding:12px}.sdtabs{gap:18px}.sdp{padding:18px 14px}.sdp .ph{width:120px;height:120px}.sdp h2{font-size:19px}.hero{gap:12px}.pic{width:90px;height:90px}.lbox{padding:22px}.lbox img{width:140px;height:140px}}@media(max-width:420px){.top>div .g,.top>div button{padding:8px 10px;font-size:13px}.grid{grid-template-columns:1fr 1fr}}:root{--bg:#fbf7ec;--card:#fffdf7;--tx:#0b1c4d;--mut:#5f6b8a;--pri:#12327f;--acc:#8b1538;--gold:#cfa95c;--gold2:#f1dca7;--navy:#0b1c4d;--side:#0b1c4d;--bd:#eadfc2;--ok:#10854a;--bad:#c4122f}body{font-family:Segoe UI,system-ui,-apple-system,Roboto,Arial,sans-serif;background:radial-gradient(900px 400px at 100% -10%,#cfe2ff88,transparent 70%),var(--bg);background-attachment:fixed}h2,h3,h4{font-family:Georgia,Times New Roman,serif;color:var(--navy)}#loginBox{display:grid;justify-items:center;align-content:center;min-height:100vh;min-height:100dvh;margin:0;padding:0;background:#0b1c4d}#loginBox .stage{position:relative;overflow:hidden;width:min(100vw,calc(100vh * 1798 / 875))}#loginBox .canvas{position:relative;width:100%;container-type:inline-size}#loginBox .art{display:block;width:100%;height:auto;max-width:none;margin:0;aspect-ratio:1798/875}#loginBox .stage.top{display:none}#loginBox .canvas input,#loginBox .canvas button,#loginBox #eye,#loginBox .canvas .flink{position:absolute;margin:0;box-sizing:border-box;min-height:0;font-family:Roboto,Segoe UI,system-ui,Arial,sans-serif}#loginBox .canvas input{background:#fff;border:0;border-radius:0;box-shadow:none;outline:0;padding:0 .6cqw;color:#0b1c4d;font-size:1.55cqw}#loginBox .canvas input::placeholder{color:#8b8b8b;opacity:1}#loginBox .canvas input:focus{box-shadow:0 2px #cfa95c}#loginBox .canvas input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset;-webkit-text-fill-color:#0b1c4d}#loginBox .canvas button{padding:0;border:0;border-radius:3cqw;background:transparent;box-shadow:none;color:transparent;font-size:1.6cqw;font-weight:700;cursor:pointer}#loginBox .canvas button:hover{box-shadow:0 0 0 3px #f2d27a}#loginBox .canvas button:focus-visible,#loginBox .canvas .flink:focus-visible{outline:3px solid #f2d27a}#loginBox #lb:disabled{background:#0a2a7a;color:#fff;opacity:1}#loginBox #eye{cursor:pointer;border-radius:50%}#loginBox #eye.on{box-shadow:0 0 0 2px #cfa95c}#loginBox .canvas .flink{display:block;opacity:0;cursor:pointer}#loginBox .msgs{position:fixed;top:8px;left:50%;transform:translate(-50%);width:min(92vw,520px);z-index:20;text-align:center}#loginBox .msgs p{margin:0 0 6px;padding:10px 14px;background:#fff;border:2px solid #cfa95c;border-radius:14px;box-shadow:0 10px 26px #0006;font-weight:700;font-size:14px}#loginBox .msgs p:empty{display:none}@media(max-width:820px)and (orientation:portrait){#loginBox{gap:6px;padding:12px 0;background:linear-gradient(180deg,#0b1c4d,#1c4fb0 55%,#8fc3ff)}#loginBox .stage.top{display:block;width:min(52vw,250px,28vh);aspect-ratio:520/600;border-radius:24px}#loginBox .stage.top .canvas{width:345.77%;transform:translate(-1.95%,-10.86%)}#loginBox .stage.main{width:min(96vw,460px);aspect-ratio:673/698;border-radius:7%}#loginBox .stage.main .canvas{width:267.16%;transform:translate(-31.7%,-10.51%)}}#appBox{grid-template-columns:262px minmax(0,1fr)}aside{background:linear-gradient(180deg,#0e2566,#061338);border-right:3px solid var(--gold);padding:16px 12px}aside img{width:104px;height:104px}aside h4{color:var(--gold2);letter-spacing:1.5px;font-size:12.5px}aside a{color:#e8ecfa;font-size:14px;border:1px solid transparent;text-decoration:none}aside a:hover{background:#ffffff14}aside a.on{background:linear-gradient(90deg,#f1dca7,#cfa95c);color:var(--navy);font-weight:700;box-shadow:0 6px 16px #0005}.top{padding:10px 16px;background:#fffdf7ee;border:1px solid var(--bd);border-radius:16px;box-shadow:0 6px 20px #0b1c4d12}.card{border-radius:18px;border:1px solid var(--bd);box-shadow:0 8px 24px #0b1c4d0f}.card:hover{box-shadow:0 12px 30px #0b1c4d1c}.stat{position:relative;overflow:hidden;border-top:4px solid var(--gold)}.stat b{color:var(--navy);font-size:26px;font-family:Georgia,serif}.stat b.red{color:var(--bad)}.stat b.green{color:var(--ok)}input,select,textarea{background:#fff;border:1px solid #dcd3bc}input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #cfa95c88;outline-offset:1px}button{background:linear-gradient(#1a45ac,#0c2a74);color:#fff;box-shadow:0 3px 10px #0b1c4d2e;transition:transform .15s,filter .15s}button:hover{transform:translateY(-1px);filter:brightness(1.08)}button:disabled{opacity:.6;cursor:default;transform:none}button.s{background:linear-gradient(#a81d46,#6e0f2b);color:#fff}button.g,.top button{background:linear-gradient(#f4dfa6,#d1a954)!important;color:var(--navy)!important;border:0}th{background:#0b1c4d;color:#f1dca7!important;font-weight:600}.tsc th,#sdt th,.tt th{background:#0b1c4d}.tag{display:inline-block}.chips{display:flex;gap:6px;flex-wrap:wrap}.welcome{display:flex;gap:18px;align-items:center;padding:22px;border-radius:20px;margin-bottom:14px;color:#fff;background:linear-gradient(120deg,#061544,#173f9f 70%,#5b9fe8);border:2px solid var(--gold);box-shadow:0 14px 34px #0b1c4d33}.welcome img{width:84px;height:84px}.welcome h3{color:#fff;border:0!important;margin:0 0 4px;font-size:22px}.welcome p{margin:0;color:#f1dca7}.alarm{border:2px solid var(--bad)!important;background:#fff0f2!important}.alarm h3{color:var(--bad)}.meter{height:9px;border-radius:9px;background:#ece4d0;overflow:hidden;min-width:90px}.meter i{display:block;height:100%;background:var(--ok)}.meter.low i{background:var(--bad)}.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.items .card{margin:0}.kv{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13.5px;margin:10px 0}.kv span{color:var(--mut)}.kv b{text-align:right}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal figure{margin:0;border:2px solid var(--gold2);border-radius:14px;overflow:hidden;background:#fff}.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer}.gal figcaption{padding:6px 8px;font-size:12px}#zoom{position:fixed;inset:0;background:#050d28ee;z-index:600;display:grid;place-items:center;padding:16px;cursor:zoom-out}#zoom img{max-width:100%;max-height:90vh;border-radius:12px}#pubReg{position:fixed;inset:0;z-index:500;overflow:auto;background:linear-gradient(160deg,#061544,#123a9c 60%,#6fb4f5);padding:18px}#pubReg .card{max-width:760px;margin:0 auto 14px}#bnav{display:none}@media(max-width:800px){#appBox{grid-template-columns:minmax(0,1fr)}main{padding:10px 10px calc(86px + env(safe-area-inset-bottom,0px))}.top{top:6px;background:#fffdf7f2}#bnav{display:flex;position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:15;background:#0b1c4d;border:2px solid var(--gold);border-radius:18px;padding:4px;box-shadow:0 10px 28px #0006}#bnav a{flex:1;min-width:0;text-align:center;color:#e8ecfa;font-size:10.5px;padding:6px 2px;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bnav a i{display:block;font-style:normal;font-size:19px}#bnav a.on{background:var(--gold2);color:var(--navy);font-weight:700}.welcome{padding:14px}.welcome img{width:58px;height:58px}.welcome h3{font-size:17px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.sdtabs{flex-wrap:wrap;gap:4px 16px;overflow:visible}#loginBox .canvas #fb,#loginBox .canvas #fb:hover{background:transparent!important;color:transparent!important;border:0!important}@media(min-aspect-ratio:18/10)and (max-aspect-ratio:23/10){#loginBox .stage.main{width:100vw;height:100vh;height:100dvh}#loginBox .stage.main .canvas,#loginBox .stage.main .art{height:100%;aspect-ratio:auto}#loginBox .stage.main .canvas{container-type:size}}@media(max-width:820px)and (orientation:portrait){#loginBox .stage.top{aspect-ratio:505/600}#loginBox .stage.top .canvas{width:356%;transform:translate(-1.95%,-10.86%)}}</style></head><body>
-<div id="loginBox"><div class="stage top"><div class="canvas"><img class="art" data-art alt=""></div></div>
-<div class="stage main"><div class="canvas"><img class="art" data-art alt="City Of David Academy - Godly Foundation for Excellence">
-<input id="u" style="left:38.49%;top:42.06%;width:27.53%;height:6.63%" placeholder="Username / ID or email" aria-label="Username, ID or email" autocomplete="username">
-<input id="p" style="left:38.49%;top:52.11%;width:23.80%;height:6.63%" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
-<span id="eye" style="left:62.51%;top:52.34%;width:3.45%;height:6.17%" onclick="togglePw()" title="Show or hide password" role="button" aria-label="Show or hide password"></span>
-<button id="lb" style="left:33.98%;top:60.91%;width:32.76%;height:8.57%" onclick="login()">Sign in</button>
-<button id="fb" class="g" style="left:33.98%;top:71.09%;width:32.76%;height:8.34%" onclick="bio()" aria-label="Sign in with Fingerprint">Sign in with Fingerprint</button>
-<a class="flink" style="left:44.49%;top:81.60%;width:11.68%;height:4.11%" onclick="forgot()">Forgot password?</a>
-</div></div><img id="lg" alt="" hidden><div class="msgs"><p id="info" class="green"></p><p id="err" class="red"></p></div></div>
+<div id="loginBox"><div class="lcard"><img id="lg" alt="City Of David Academy crest"><h2>City Of David Academy</h2><small>Godly Foundation for Excellence</small>
+<input id="u" placeholder="Username / ID or email" aria-label="Username, ID or email" autocomplete="username">
+<div class="pw"><input id="p" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><span id="eye" onclick="togglePw()" role="button" aria-label="Show or hide password">👁️</span></div>
+<button id="lb" onclick="login()">Sign in</button><button id="fb" class="g" onclick="bio()">Sign in with Fingerprint</button><a class="flink" onclick="forgot()">Forgot password?</a></div><div class="msgs"><p id="info" class="green"></p><p id="err" class="red"></p></div></div>
 <div id="appBox"><aside id="side"></aside><div id="ov" onclick="side.classList.remove('open')"></div><main><div class="top"><button id="menu" onclick="side.classList.toggle('open')">☰</button><h2 id="ttl"></h2><div><span id="bell" style="cursor:pointer" onclick="go('notes')">🔔</span> <button class="g" id="lockBtn" onclick="lock()" style="display:none">🔒 Lock</button> <button class="g" onclick="auth.signOut()">Logout</button></div></div><div id="main"></div></main></div>
-<script>const LOGO_URL="./logo.png",CFG={apiKey:"AIzaSyC8_xmWRHl853u6rppLU3ln3MMXmp3NoRM",authDomain:"city-of-david-academy-portal.firebaseapp.com",projectId:"city-of-david-academy-portal",storageBucket:"city-of-david-academy-portal.firebasestorage.app",messagingSenderId:"156464949698",appId:"1:156464949698:web:586c727f04b84ee41dce5b"};firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore(),$=t=>document.querySelector(t),v=t=>{const e=document.getElementById(t);return e?e.value:""},esc=t=>String(t??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),ld=t=>{const e=new Date(t);return e.getFullYear()+"-"+String(e.getMonth()+1).padStart(2,"0")+"-"+String(e.getDate()).padStart(2,"0")},money=t=>"₦"+Number(t||0).toLocaleString(),today=()=>ld(Date.now()),FAKE="@cityofdavidacademy.app",TOP=["proprietor","admin"],FULL=["proprietor","admin","chairman","administrator"],MG=["proprietor","admin","chairman","administrator","principal"],RL={proprietor:"Proprietor",admin:"Admin",chairman:"Chairman",administrator:"School Administrator",principal:"Principal",teacher:"Teacher",staff:"Staff",accountant:"Accountant",student:"Student"},SCHOOL={email:"",phone:"",loc:{"Afaha Ukwa":"Afaha Ukwa, Eket, Akwa Ibom"}},CAMPUS="Afaha Ukwa",CLASSES=["Creche","Nursery 1","Nursery 2","Nursery 3","Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS1","JSS2","JSS3","SS1","SS2","SS3"],TRIS=["1st Term","2nd Term","3rd Term"],isFee=t=>!t.type||t.type==="School Fee"||t.type==="Tuition",EXP_CATS=["Salaries","Utilities","Maintenance","Stationery & supplies","Transport","Feeding","Events","Other"],grade=t=>t>=90?"A":t>=80?"B":t>=70?"C":t>=60?"D":t>=50?"E":"F",gradeInfo=(t,e)=>{const a=KEY[t>=90?0:t>=80?1:t>=70?2:t>=60?3:t>=50?4:5];return e?a[0]+" · "+a[2]:a[0]+". "+a[1]+" · "+a[2]},subId=(t,e)=>(t+"_"+e).replace(/[\/\s]+/g,"_").toLowerCase();let SS=null,VIEW="",me,photo="",FEE={st:[],paid:{},fs:[],owing:[]},TEACH=[],SD={},STF={},FIN={fs:[],ex:[],ses:[]};const loginBox=$("#loginBox"),appBox=$("#appBox"),side=$("#side"),err=$("#err"),info=$("#info"),ttl=$("#ttl"),mainEl=$("#main");$("#lg").src=LOGO_URL;function togglePw(){const t=$("#p"),e=t.type=="password";t.type=e?"text":"password",$("#eye").textContent=e?"🙈":"👁️"}const P=firebase.auth.Auth.Persistence,ready=(async()=>{for(const t of[P.LOCAL,P.SESSION,P.NONE])try{await auth.setPersistence(t);return}catch{}})(),MENU={student:["dash:Dashboard","news:Announcements","bank:Bank Statement Attachment","acct:My Account"],teacher:["dash:My Dashboard","comp:Compute Results","roll:Class Attendance","attend:Attendance","news:Announcements","acct:My Account"],staff:["dash:My Dashboard","attend:Attendance","news:Announcements","acct:My Account"],accountant:["fees:Fees & Payments","bank:Bank Statement Attachment","dash:My Dashboard","attend:Attendance","news:Announcements","acct:My Account"],principal:["mgmt:Overview","reg:Registration","fees:Fees & Payments","fin:Financial Report","bank:Bank Statement Attachment","setup:Classes & Teachers","subj:Subjects Template","comp:Compute Results","pub:Validate Results","events:Events Calendar","news:Post Announcement","roll:Take Attendance","attend:Attendance","notes:Notifications","dash:My Profile","acct:My Account"]};MENU.proprietor=MENU.admin=[...MENU.principal,"staffreg:Staff & Roles","stat:Stationery","reset:Reset"],MENU.chairman=MENU.administrator=[...MENU.principal,"staffreg:Staff & Roles","stat:Stationery"];let unlocked=!1;const bioKey=t=>"dsbio_"+t,ckGet=t=>{const e=document.cookie.match(new RegExp("(?:^|; )"+t+"=([^;]*)"));return e?decodeURIComponent(e[1]):null},ckSet=(t,e)=>{document.cookie=t+"="+(e?encodeURIComponent(e)+";max-age=31536000":";max-age=0")+";path=/;SameSite=Lax"},bioGet=t=>{let e=null;try{e=localStorage.getItem(bioKey(t))}catch{}return e||ckGet(bioKey(t))},bioSet=(t,e)=>{try{e?localStorage.setItem(bioKey(t),e):localStorage.removeItem(bioKey(t))}catch{}ckSet(bioKey(t),e)},bioOK=()=>!!(window.PublicKeyCredential&&navigator.credentials),b64=t=>btoa(String.fromCharCode(...new Uint8Array(t))),unb64=t=>Uint8Array.from(atob(t),e=>e.charCodeAt(0));auth.onAuthStateChanged(async t=>{if(!t){unlocked=!1,loginBox.style.display="grid",appBox.style.display="none";return}if(bioGet(t.uid)&&!unlocked){showLock();return}unlocked=!0,await enter(t)});async function enter(t){try{const e=await db.doc("users/"+t.uid).get();if(!e.exists){err.textContent="Signed in, but no role profile was found. In Firestore, create users/"+t.uid+" with role and name fields.",await auth.signOut();return}if(me={uid:t.uid,...e.data()},!me.role){err.textContent="Your Firestore users profile is missing the role field.",await auth.signOut();return}lbReset(),loginBox.style.display="none",appBox.style.display="grid",document.body.className=me.role==="student"?"student":"",$("#bell").style.display=MG.includes(me.role)?"inline":"none",$("#lockBtn").style.display=bioGet(t.uid)?"inline":"none";const a=MENU[me.role]||MENU.staff;side.innerHTML=`<img src="${esc(LOGO_URL)}" alt="City Of David Academy logo" onerror="this.style.display='none'"><h4>CITY OF DAVID ACADEMY</h4>`+a.map(n=>{const[s,o]=n.split(":");return`<a data-k="${s}" onclick="go('${s}')">${o}</a>`}).join(""),go(a[0].split(":")[0])}catch(e){console.error("Profile load failed:",e.code,e.message),err.textContent="Signed in, but could not read your profile. Check your username and password.",await auth.signOut()}}async function resolveEmail(t){if(t=t.trim().toLowerCase(),t.includes("@"))return t;try{const e=localStorage.getItem("dsu_"+t);if(e)return e}catch{}try{const e=await db.doc("usernames/"+t).get();if(e.exists&&e.data().email){try{localStorage.setItem("dsu_"+t,e.data().email)}catch{}return e.data().email}}catch(e){console.warn("username lookup failed",e.code)}return t+FAKE}function lbReset(){const t=$("#lb");t.disabled=!1,t.textContent="Sign in"}async function login(){err.textContent="",info.textContent="";const t=v("p");if(!v("u").trim()||!t){err.textContent="Enter your username and password.";return}const e=$("#lb");e.disabled=!0,e.textContent="Signing in...",await ready;const a=await resolveEmail(v("u"));unlocked=!0;try{await auth.signInWithEmailAndPassword(a,t)}catch(n){if(unlocked=!1,lbReset(),n.code=="auth/user-not-found"||n.code=="auth/invalid-email")try{localStorage.removeItem("dsu_"+v("u").trim().toLowerCase())}catch{}console.error("Sign-in failed:",n.code,n.message);const s={"auth/invalid-email":"The username/email format is invalid.","auth/invalid-credential":'The username or password is incorrect. If several people share one email, sign in with your USERNAME. Use "Forgot password?" to reset it.',"auth/wrong-password":'The password is incorrect. Use "Forgot password?" to reset it.',"auth/user-not-found":"No account matches this username.","auth/too-many-requests":"Too many attempts. Wait a while, or reset your password.","auth/operation-not-allowed":"Email/password sign-in is disabled in Firebase Authentication.","auth/network-request-failed":"Network error. Check your internet connection.","auth/unauthorized-domain":"This site domain is not authorized in Firebase Authentication → Settings → Authorized domains."};err.textContent=s[n.code]||"Login failed: "+(n.code||"unknown error")}}async function forgot(){err.textContent="",info.textContent="";const t=v("u").trim().toLowerCase();if(!t){err.textContent="Type your username (or email) above first, then tap Forgot password.";return}let e=[];if(t.includes("@")){try{e=(await db.collection("usernames").where("real","==",t).get()).docs.map(n=>n.data().email)}catch(a){console.warn("shared-email lookup",a.code)}e.push(t)}else{const a=await resolveEmail(t);if(a.endsWith(FAKE)){err.textContent="No recovery email is saved for this account. Please contact the school office.";return}e=[a]}e=[...new Set(e.filter(Boolean))];for(const a of e)try{await auth.sendPasswordResetEmail(a)}catch(n){if(n.code!=="auth/user-not-found"&&n.code!=="auth/invalid-email"){err.textContent="Could not send reset email: "+n.code;return}}info.textContent=e.length>1?"Reset links have been sent for each account that uses this email. Check your inbox and spam folder; the address in each message contains the username it belongs to.":"If this account has a recovery email, a reset link has been sent. Check your inbox and spam folder."}function showLock(){appBox.style.display="none",loginBox.style.display="grid",err.textContent="",info.textContent='Locked. Tap "Sign in with Fingerprint" to continue.'}function lock(){unlocked=!1,showLock()}async function bio(){if(err.textContent="",info.textContent="",!bioOK()){err.textContent="This browser/device does not support fingerprint sign-in. Use your password.";return}const t=auth.currentUser;if(!t||!bioGet(t.uid)){err.textContent="Fingerprint is not ready on this device. Sign in with your password, enable fingerprint in My Account, then use the Lock button (not Logout) when you leave.";return}try{await verifyBio(t.uid),unlocked=!0,await enter(t)}catch(e){console.warn(e),err.textContent="Fingerprint not recognised or cancelled. Try again or use your password."}}async function verifyBio(t){const e=bioGet(t);if(!e)throw new Error("not enrolled");await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:unb64(e),transports:["internal"]}],userVerification:"required",timeout:6e4}})}function disableBio(){bioSet(me.uid,null),$("#lockBtn").style.display="none",V.acct()}const add=(t,e)=>db.collection(t).add({...e,by:me.uid,byName:me.name,at:Date.now()}),list0=async(t,...e)=>{let a=db.collection(t);e.forEach(o=>a=a.where(...o));const n=CAMPUS_SCOPE();t==="students"&&n&&(a=a.where("campus","==",n));let s=(await a.get()).docs.map(o=>({id:o.id,...o.data()}));return n&&(s=await scFilter(t,s,n)),s};let MYCLS={u:"",c:""};async function myClass(){if(MYCLS.u===me.uid)return MYCLS.c;let t="";try{const e=await db.doc("students/"+me.uid).get();e.exists&&(t=e.data().class||"")}catch{}return MYCLS={u:me.uid,c:t},t}const list1=async(t,...e)=>{if(t==="announcements"&&me&&me.role==="student"&&e.some(a=>a[0]==="audience"&&a[2]==="students")){const a=await myClass(),[n,s]=await Promise.all([list0(t,...e),a?list0(t,["audience","==","class"],["targetClass","==",a]):Promise.resolve([])]);return n.concat(s)}return list0(t,...e)},list=async(t,...e)=>{let a=await list1(t,...e);return t==="fees"&&(a=a.map(n=>n.type==="Tuition"?{...n,type:"School Fee"}:n)),SS&&(t==="fees"||t==="expenses")?a.filter(ssKeep):a},notify=t=>add("notifications",{msg:t,to:MG}),set=t=>mainEl.innerHTML=t,opts=t=>t.map(e=>`<option>${esc(e)}</option>`).join("");function F(t){return t.map(([e,a,n])=>n&&n!="date"&&n!="number"&&n!="email"?`<select id="f_${e}"><option value="">${a}</option>${n.split(",").map(s=>`<option>${s}</option>`).join("")}</select>`:`<input id="f_${e}" type="${n||"text"}" placeholder="${a}">`).join("")}const G=()=>Object.fromEntries([...document.querySelectorAll("[id^=f_]")].map(t=>[t.id.slice(2),t.value.trim()]));function snap(t){const e=t.files[0];if(!e)return;const a=new Image;a.onload=()=>{const n=document.createElement("canvas");n.width=n.height=240;const s=n.getContext("2d");s.filter="brightness(1.08) contrast(1.05) saturate(1.1)";const o=Math.min(a.width,a.height);s.drawImage(a,(a.width-o)/2,(a.height-o)/2,o,o,0,0,240,240),photo=n.toDataURL("image/jpeg",.8),$("#pv").src=photo},a.src=URL.createObjectURL(e)}const csvCell=t=>{let e=String(t??"");return/^[=+\-@\t\r]/.test(e)&&(e="'"+e),'"'+e.replace(/"/g,'""')+'"'},V={async dash(){if(me.role=="student")return studentDash(me.uid);const[t,e]=await Promise.all([db.doc("staff/"+me.uid).get(),list("attendance",["uid","==",me.uid])]),a=t.exists?t.data():{};STF={s:a,at:e.sort((o,i)=>o.date<i.date?1:-1)};const n=a.name||me.name||"",s=e.filter(o=>o.status=="Absent").length;set(`<div class="sd2">
+<script>const LOGO_URL="./logo.png",CFG={apiKey:"AIzaSyC8_xmWRHl853u6rppLU3ln3MMXmp3NoRM",authDomain:"city-of-david-academy-portal.firebaseapp.com",projectId:"city-of-david-academy-portal",storageBucket:"city-of-david-academy-portal.firebasestorage.app",messagingSenderId:"156464949698",appId:"1:156464949698:web:586c727f04b84ee41dce5b"};firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore(),$=t=>document.querySelector(t),v=t=>{const e=document.getElementById(t);return e?e.value:""},esc=t=>String(t??"").replace(/[&<>"']/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[e]),ld=t=>{const e=new Date(t);return e.getFullYear()+"-"+String(e.getMonth()+1).padStart(2,"0")+"-"+String(e.getDate()).padStart(2,"0")},money=t=>"₦"+Number(t||0).toLocaleString(),today=()=>ld(Date.now()),FAKE="@cityofdavidacademy.app",TOP=["proprietor","admin"],FULL=["proprietor","admin","chairman","administrator"],MG=["proprietor","admin","chairman","administrator","principal"],RL={proprietor:"Proprietor",admin:"Admin",chairman:"Chairman",administrator:"School Administrator",principal:"Principal",teacher:"Teacher",staff:"Staff",accountant:"Accountant",student:"Student"},SCHOOL={email:"",phone:"",loc:{"Afaha Ukwa":"Afaha Ukwa, Eket, Akwa Ibom"}};let CAMPUS="Afaha Ukwa";const CLASSES=["Creche","Nursery 1","Nursery 2","Nursery 3","Primary 1","Primary 2","Primary 3","Primary 4","Primary 5","Primary 6","JSS1","JSS2","JSS3","SS1","SS2","SS3"],TRIS=["1st Term","2nd Term","3rd Term"],isFee=t=>!t.type||t.type==="School Fee"||t.type==="Tuition",EXP_CATS=["Salaries","Utilities","Maintenance","Stationery & supplies","Transport","Feeding","Events","Other"],grade=t=>t>=90?"A":t>=80?"B":t>=70?"C":t>=60?"D":t>=50?"E":"F",gradeInfo=(t,e)=>{const a=KEY[t>=90?0:t>=80?1:t>=70?2:t>=60?3:t>=50?4:5];return e?a[0]+" · "+a[2]:a[0]+". "+a[1]+" · "+a[2]},subId=(t,e)=>(t+"_"+e).replace(/[\/\s]+/g,"_").toLowerCase();let SS=null,VIEW="",me,photo="",FEE={st:[],paid:{},fs:[],owing:[]},TEACH=[],SD={},STF={},FIN={fs:[],ex:[],ses:[]};const loginBox=$("#loginBox"),appBox=$("#appBox"),side=$("#side"),err=$("#err"),info=$("#info"),ttl=$("#ttl"),mainEl=$("#main");$("#lg").src=LOGO_URL;function togglePw(){const t=$("#p"),e=t.type=="password";t.type=e?"text":"password",$("#eye").textContent=e?"🙈":"👁️"}const P=firebase.auth.Auth.Persistence,ready=(async()=>{for(const t of[P.LOCAL,P.SESSION,P.NONE])try{await auth.setPersistence(t);return}catch{}})(),MENU={student:["dash:Dashboard","news:Announcements","bank:Bank Statement Attachment","acct:My Account"],teacher:["dash:My Dashboard","comp:Compute Results","roll:Class Attendance","attend:Attendance","news:Announcements","acct:My Account"],staff:["dash:My Dashboard","attend:Attendance","news:Announcements","acct:My Account"],accountant:["fees:Fees & Payments","bank:Bank Statement Attachment","dash:My Dashboard","attend:Attendance","news:Announcements","acct:My Account"],principal:["mgmt:Overview","reg:Registration","fees:Fees & Payments","fin:Financial Report","bank:Bank Statement Attachment","setup:Classes & Teachers","subj:Subjects Template","comp:Compute Results","pub:Validate Results","events:Events Calendar","news:Post Announcement","roll:Take Attendance","attend:Attendance","notes:Notifications","dash:My Profile","acct:My Account"]};MENU.proprietor=MENU.admin=[...MENU.principal,"staffreg:Staff & Roles","stat:Stationery","reset:Reset"],MENU.chairman=MENU.administrator=[...MENU.principal,"staffreg:Staff & Roles","stat:Stationery"];let unlocked=!1;const bioKey=t=>"dsbio_"+t,ckGet=t=>{const e=document.cookie.match(new RegExp("(?:^|; )"+t+"=([^;]*)"));return e?decodeURIComponent(e[1]):null},ckSet=(t,e)=>{document.cookie=t+"="+(e?encodeURIComponent(e)+";max-age=31536000":";max-age=0")+";path=/;SameSite=Lax"},bioGet=t=>{let e=null;try{e=localStorage.getItem(bioKey(t))}catch{}return e||ckGet(bioKey(t))},bioSet=(t,e)=>{try{e?localStorage.setItem(bioKey(t),e):localStorage.removeItem(bioKey(t))}catch{}ckSet(bioKey(t),e)},bioOK=()=>!!(window.PublicKeyCredential&&navigator.credentials),b64=t=>btoa(String.fromCharCode(...new Uint8Array(t))),unb64=t=>Uint8Array.from(atob(t),e=>e.charCodeAt(0));auth.onAuthStateChanged(async t=>{if(!t){unlocked=!1,loginBox.style.display="grid",appBox.style.display="none";return}if(bioGet(t.uid)&&!unlocked){showLock();return}unlocked=!0,await enter(t)});async function enter(t){try{const e=await db.doc("users/"+t.uid).get();if(!e.exists){err.textContent="Signed in, but no role profile was found. In Firestore, create users/"+t.uid+" with role and name fields.",await auth.signOut();return}if(me={uid:t.uid,...e.data()},!me.role){err.textContent="Your Firestore users profile is missing the role field.",await auth.signOut();return}lbReset(),loginBox.style.display="none",appBox.style.display="grid",document.body.className=me.role==="student"?"student":"",$("#bell").style.display=MG.includes(me.role)?"inline":"none",$("#lockBtn").style.display=bioGet(t.uid)?"inline":"none";const a=MENU[me.role]||MENU.staff;side.innerHTML=`<img src="${esc(LOGO_URL)}" alt="City Of David Academy logo" onerror="this.style.display='none'"><h4>CITY OF DAVID ACADEMY</h4>`+a.map(n=>{const[s,o]=n.split(":");return`<a data-k="${s}" onclick="go('${s}')">${o}</a>`}).join(""),go(a[0].split(":")[0])}catch(e){console.error("Profile load failed:",e.code,e.message),err.textContent="Signed in, but could not read your profile. Check your username and password.",await auth.signOut()}}async function resolveEmail(t){if(t=t.trim().toLowerCase(),t.includes("@"))return t;try{const e=localStorage.getItem("dsu_"+t);if(e)return e}catch{}try{const e=await db.doc("usernames/"+t).get();if(e.exists&&e.data().email){try{localStorage.setItem("dsu_"+t,e.data().email)}catch{}return e.data().email}}catch(e){console.warn("username lookup failed",e.code)}return t+FAKE}function lbReset(){const t=$("#lb");t.disabled=!1,t.textContent="Sign in"}async function login(){err.textContent="",info.textContent="";const t=v("p");if(!v("u").trim()||!t){err.textContent="Enter your username and password.";return}const e=$("#lb");e.disabled=!0,e.textContent="Signing in...",await ready;const a=await resolveEmail(v("u"));unlocked=!0;try{await auth.signInWithEmailAndPassword(a,t)}catch(n){if(unlocked=!1,lbReset(),n.code=="auth/user-not-found"||n.code=="auth/invalid-email")try{localStorage.removeItem("dsu_"+v("u").trim().toLowerCase())}catch{}console.error("Sign-in failed:",n.code,n.message);const s={"auth/invalid-email":"The username/email format is invalid.","auth/invalid-credential":'The username or password is incorrect. If several people share one email, sign in with your USERNAME. Use "Forgot password?" to reset it.',"auth/wrong-password":'The password is incorrect. Use "Forgot password?" to reset it.',"auth/user-not-found":"No account matches this username.","auth/too-many-requests":"Too many attempts. Wait a while, or reset your password.","auth/operation-not-allowed":"Email/password sign-in is disabled in Firebase Authentication.","auth/network-request-failed":"Network error. Check your internet connection.","auth/unauthorized-domain":"This site domain is not authorized in Firebase Authentication → Settings → Authorized domains."};err.textContent=s[n.code]||"Login failed: "+(n.code||"unknown error")}}async function forgot(){err.textContent="",info.textContent="";const t=v("u").trim().toLowerCase();if(!t){err.textContent="Type your username (or email) above first, then tap Forgot password.";return}let e=[];if(t.includes("@")){try{e=(await db.collection("usernames").where("real","==",t).get()).docs.map(n=>n.data().email)}catch(a){console.warn("shared-email lookup",a.code)}e.push(t)}else{const a=await resolveEmail(t);if(a.endsWith(FAKE)){err.textContent="No recovery email is saved for this account. Please contact the school office.";return}e=[a]}e=[...new Set(e.filter(Boolean))];for(const a of e)try{await auth.sendPasswordResetEmail(a)}catch(n){if(n.code!=="auth/user-not-found"&&n.code!=="auth/invalid-email"){err.textContent="Could not send reset email: "+n.code;return}}info.textContent=e.length>1?"Reset links have been sent for each account that uses this email. Check your inbox and spam folder; the address in each message contains the username it belongs to.":"If this account has a recovery email, a reset link has been sent. Check your inbox and spam folder."}function showLock(){appBox.style.display="none",loginBox.style.display="grid",err.textContent="",info.textContent='Locked. Tap "Sign in with Fingerprint" to continue.'}function lock(){unlocked=!1,showLock()}async function bio(){if(err.textContent="",info.textContent="",!bioOK()){err.textContent="This browser/device does not support fingerprint sign-in. Use your password.";return}const t=auth.currentUser;if(!t||!bioGet(t.uid)){err.textContent="Fingerprint is not ready on this device. Sign in with your password, enable fingerprint in My Account, then use the Lock button (not Logout) when you leave.";return}try{await verifyBio(t.uid),unlocked=!0,await enter(t)}catch(e){console.warn(e),err.textContent="Fingerprint not recognised or cancelled. Try again or use your password."}}async function verifyBio(t){const e=bioGet(t);if(!e)throw new Error("not enrolled");await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:unb64(e),transports:["internal"]}],userVerification:"required",timeout:6e4}})}function disableBio(){bioSet(me.uid,null),$("#lockBtn").style.display="none",V.acct()}const add=(t,e)=>db.collection(t).add({...e,by:me.uid,byName:me.name,at:Date.now()}),list0=async(t,...e)=>{let a=db.collection(t);e.forEach(o=>a=a.where(...o));const n=CAMPUS_SCOPE();t==="students"&&n&&(a=a.where("campus","==",n));let s=(await a.get()).docs.map(o=>({id:o.id,...o.data()}));return n&&(s=await scFilter(t,s,n)),s};let MYCLS={u:"",c:""};async function myClass(){if(MYCLS.u===me.uid)return MYCLS.c;let t="";try{const e=await db.doc("students/"+me.uid).get();e.exists&&(t=e.data().class||"")}catch{}return MYCLS={u:me.uid,c:t},t}const list1=async(t,...e)=>{if(t==="announcements"&&me&&me.role==="student"&&e.some(a=>a[0]==="audience"&&a[2]==="students")){const a=await myClass(),[n,s]=await Promise.all([list0(t,...e),a?list0(t,["audience","==","class"],["targetClass","==",a]):Promise.resolve([])]);return n.concat(s)}return list0(t,...e)},list=async(t,...e)=>{let a=await list1(t,...e);return t==="fees"&&(a=a.map(n=>n.type==="Tuition"?{...n,type:"School Fee"}:n)),SS&&(t==="fees"||t==="expenses")?a.filter(ssKeep):a},notify=t=>add("notifications",{msg:t,to:MG}),set=t=>mainEl.innerHTML=t,opts=t=>t.map(e=>`<option>${esc(e)}</option>`).join("");function F(t){return t.map(([e,a,n])=>n&&n!="date"&&n!="number"&&n!="email"?`<select id="f_${e}"><option value="">${a}</option>${n.split(",").map(s=>`<option>${s}</option>`).join("")}</select>`:`<input id="f_${e}" type="${n||"text"}" placeholder="${a}">`).join("")}const G=()=>Object.fromEntries([...document.querySelectorAll("[id^=f_]")].map(t=>[t.id.slice(2),(t.value||"").trim()]));function snap(t){const e=t.files[0];if(!e)return;const a=new Image;a.onload=()=>{const n=document.createElement("canvas");n.width=n.height=240;const s=n.getContext("2d");s.filter="brightness(1.08) contrast(1.05) saturate(1.1)";const o=Math.min(a.width,a.height);s.drawImage(a,(a.width-o)/2,(a.height-o)/2,o,o,0,0,240,240),photo=n.toDataURL("image/jpeg",.8),$("#pv").src=photo},a.src=URL.createObjectURL(e)}const csvCell=t=>{let e=String(t??"");return/^[=+\-@\t\r]/.test(e)&&(e="'"+e),'"'+e.replace(/"/g,'""')+'"'},V={async dash(){if(me.role=="student")return studentDash(me.uid);const[t,e]=await Promise.all([db.doc("staff/"+me.uid).get(),list("attendance",["uid","==",me.uid])]),a=t.exists?t.data():{};STF={s:a,at:e.sort((o,i)=>o.date<i.date?1:-1)};const n=a.name||me.name||"",s=e.filter(o=>o.status=="Absent").length;set(`<div class="sd2">
  <div class="card sdp">${a.photo?`<img class="ph" src="${esc(a.photo)}" alt="">`:`<div class="ph" style="display:grid;place-items:center;font-size:56px;margin:0 auto">${esc((n||"?")[0])}</div>`}
  <h2>${esc(n)}</h2><p class="mut">${esc(a.position||RL[me.role]||me.role)}</p><p class="mut">Staff ID: ${esc(a.staffId||me.username||"-")}</p><p class="mut">${esc(CAMPUS)}${a.department?" · "+esc(a.department):""}</p>
  <div class="trio"><div><span>Present</span><b class="green">${e.length-s}</b></div><div><span>Absent</span><b class="red">${s}</b></div><div><span>Fines</span><b>${money(s*1e3)}</b></div></div></div>
@@ -358,4 +353,429 @@ th{background:#0b1c4d;color:#f1dca7!important;font-weight:600}
 @media(min-aspect-ratio:18/10) and (max-aspect-ratio:23/10){#loginBox .stage.main{width:100vw;height:100vh;height:100dvh}#loginBox .stage.main .canvas,#loginBox .stage.main .art{height:100%;aspect-ratio:auto}#loginBox .stage.main .canvas{container-type:size}}
 @media(max-width:820px) and (orientation:portrait){#loginBox .stage.top{aspect-ratio:505/600}#loginBox .stage.top .canvas{width:356%;transform:translate(-1.95%,-10.86%)}}
 `,document.head.appendChild(t)}</script>
+<style>#loginBox .lcard{width:min(360px,calc(100vw - 32px));box-sizing:border-box;background:#fff;border:2px solid #cfa95c;border-radius:18px;padding:24px 22px;text-align:center;box-shadow:0 18px 50px #0006;color:#0b1c4d}
+#loginBox .lcard #lg{width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 8px}
+#loginBox .lcard h2{margin:0;font-size:19px}#loginBox .lcard small{color:#8b1538;font-style:italic}
+#loginBox .lcard input{width:100%;box-sizing:border-box;font-size:16px;background:#fff;color:#0b1c4d;border:1px solid #c9d3e6}
+#loginBox .lcard button{width:100%;box-sizing:border-box}
+#loginBox .lcard .pw #eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer}
+#loginBox .lcard #eye.on{box-shadow:0 0 0 2px #cfa95c}
+#loginBox .lcard .flink{display:block;margin-top:10px;font-size:14px;color:#12327f;cursor:pointer;text-decoration:underline}
+#campusChip{font-size:12px;font-weight:700;color:#8b1538;margin-right:auto;padding-left:10px}
+#instBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:500;display:flex;gap:8px;align-items:center;justify-content:center;background:#0b1c4d;color:#fff;border:2px solid #cfa95c;border-radius:14px;padding:10px 12px;font-size:14px}
+#instBar button{width:auto;margin:0}#instBar button.g{color:#fff;border-color:#fff}
+</style>
+<script>
+/* ===== CODA update: campuses, login, install, store, payroll, attendance, budget, e-mail ===== */
+const PORTAL_HOME = "https://cityofdavidacademy-collab.github.io/city-of-david-academy/";
+const IN_GAS = /google/.test(location.host);
+const isHead = () => !!me && (OWNER || me.role === "head");
+const validMail = m => /^\S+@\S+\.\S+$/.test(m);
+const parentMails = list_ => uniq(list_.map(s => (s.guardianEmail || "").trim().toLowerCase())).filter(validMail);
+
+/* ---------- Campuses ---------- */
+let CAMPUSES = [{ name: CAMPUS, address: SCHOOL.loc[CAMPUS] || "" }];
+function applyCampuses() {
+  CAMPUS = CAMPUSES[0].name;
+  SCHOOL.loc = Object.fromEntries(CAMPUSES.map(c => [c.name, c.address || c.name]));
+  const f = EF.find(x => x[0] === "campus");
+  if (f) f[2] = CAMPUSES.map(c => c.name).join(",");
+  let chip = $("#campusChip");
+  if (!chip && $("#ttl")) {
+    chip = document.createElement("div");
+    chip.id = "campusChip";
+    $("#ttl").insertAdjacentElement("afterend", chip);
+  }
+  if (chip) chip.textContent = "📍 " + CAMPUSES.map(c => c.name).join(" · ");
+}
+async function loadCampuses() {
+  try {
+    const d = await db.doc("settings/school").get();
+    const l = d.exists && d.data().campuses;
+    if (l && l.length) CAMPUSES = l;
+  } catch (e) { console.warn("campus", e.code); }
+  applyCampuses();
+}
+function fillCampus() {
+  mainEl.querySelectorAll('select[id$="campus"]').forEach(s => {
+    const cur = s.value;
+    s.innerHTML = opts(CAMPUSES.map(c => c.name));
+    s.disabled = false;
+    if (CAMPUSES.some(c => c.name === cur)) s.value = cur;
+  });
+}
+const campusRow = (c, old) => `<div class="row cp" data-old="${esc(old)}"><input class="cp_n" placeholder="Campus name" value="${esc(c.name)}"><input class="cp_a" placeholder="Campus address" value="${esc(c.address || "")}"><button class="s" onclick="this.parentNode.remove()">Remove</button></div>`;
+function cpAdd() { $("#cp_list").insertAdjacentHTML("beforeend", campusRow({ name: "" }, "")); }
+async function cpSave() {
+  const rows = [...document.querySelectorAll(".cp")].map(r => ({ old: r.dataset.old, name: r.querySelector(".cp_n").value.trim(), address: r.querySelector(".cp_a").value.trim() })).filter(r => r.name);
+  if (!rows.length) return alert("Keep at least one campus.");
+  if (new Set(rows.map(r => r.name.toLowerCase())).size !== rows.length) return alert("Two campuses have the same name.");
+  const gone = CAMPUSES.map(c => c.name).filter(n => !rows.some(r => r.old === n));
+  if (gone.length && !confirm("Remove " + gone.join(", ") + "? Pupils and staff already on it keep the old name until you edit them.")) return;
+  try {
+    await db.doc("settings/school").set({ campuses: rows.map(r => ({ name: r.name, address: r.address })) }, { merge: true });
+    for (const r of rows.filter(r => r.old && r.old !== r.name))
+      for (const col_ of ["students", "staff"]) {
+        const q = (await db.collection(col_).where("campus", "==", r.old).get()).docs;
+        for (let i = 0; i < q.length; i += 400) {
+          const b = db.batch();
+          q.slice(i, i + 400).forEach(d => b.update(d.ref, { campus: r.name }));
+          await b.commit();
+        }
+      }
+    await loadCampuses();
+    toast("Campuses saved", true);
+    go("setup");
+  } catch (e) { oops(e); }
+}
+{ const f = V.setup; V.setup = async function () {
+  await f.apply(this, arguments);
+  if (!MG.includes(me.role)) return;
+  mainEl.insertAdjacentHTML("afterbegin", `<div class="card"><h3>📍 Campuses</h3><p class="mut">The first campus is the main one, shown on letterheads and e-mails.</p><div id="cp_list">${CAMPUSES.map(c => campusRow(c, c.name)).join("")}</div><button class="g" onclick="cpAdd()">+ Add campus</button> <button onclick="cpSave()">Save campuses</button></div>`);
+}; }
+{ const f = V.reg; V.reg = async function () {
+  await f.apply(this, arguments);
+  fillCampus();
+  secondApp();
+}; }
+{ const f = V.staffreg; V.staffreg = async function () {
+  await f.apply(this, arguments);
+  fillCampus();
+}; }
+
+/* ---------- Faster pupil registration ---------- */
+let SEC_READY = null;
+function secondApp() {
+  if (SEC_READY) return SEC_READY;
+  const a = firebase.apps.find(x => x.name === "sec") || firebase.initializeApp(CFG, "sec");
+  SEC_READY = a.auth().setPersistence(firebase.auth.Auth.Persistence.NONE).catch(() => {});
+  return SEC_READY;
+}
+makeStudent = async function (t, pic, hasFp) {
+  const [n] = await Promise.all([nextReg(), secondApp()]);
+  const reg = "CODA/" + new Date().getFullYear() + "/" + String(n).padStart(4, "0"), un = reg.replace(/\//g, "").toLowerCase(), pw = randomPw();
+  t.campus = t.campus || CAMPUS;
+  const uid = await mkUser(un, pw, { role: "student", name: t.firstName + " " + t.surname }, t.guardianEmail, true);
+  await db.doc("students/" + uid).set({ ...t, ...termFees(t), regNo: reg, username: un, photo: pic || "", fpEnrolled: !!hasFp, status: "Active", registered: Date.now() });
+  Promise.resolve(notify("New pupil registered: " + t.firstName + " " + t.surname + " (" + t.class + ")")).catch(e => console.warn(e));
+  return { uid, reg, un, pw, email: t.guardianEmail, name: t.firstName + " " + t.surname, cls: t.class };
+};
+{ const f = regStudent; let busy = false; regStudent = async function () {
+  if (busy) return;
+  busy = true;
+  const b = mainEl.querySelector('button[onclick^="regStudent"]'), label = b && b.textContent;
+  if (b) { b.disabled = true; b.textContent = "⏳ Creating account…"; }
+  try { await f.apply(this, arguments); }
+  finally { busy = false; if (b) { b.disabled = false; b.textContent = label; } }
+}; }
+
+/* ---------- Book store: edit everything + cost of new production ---------- */
+function stEdit(id) {
+  const i = ST.items.find(x => x.id === id);
+  if (!i) return;
+  $("#st_edit")?.remove();
+  const field = (label, html) => `<label>${label}${html}</label>`;
+  mainEl.insertAdjacentHTML("afterbegin", `<div class="card" id="st_edit"><h3>Edit ${esc(i.name)}</h3><div class="grid">${field("Item name", `<input id="se_n" value="${esc(i.name)}">`)}${field("Category", `<select id="se_c">${opts(Object.keys(CATS))}</select>`)}${field("Quantity produced", `<input id="se_q" type="number" min="0" value="${num(i.produced)}">`)}${field("Unit cost of production (₦)", `<input id="se_u" type="number" min="0" value="${ST.cost[id] || 0}">`)}${field("Unit selling price (₦)", `<input id="se_p" type="number" min="0" value="${num(i.price)}">`)}</div><button data-id="${esc(id)}" onclick="stSave(this.dataset.id)">Save changes</button> <button class="g" onclick="this.parentNode.remove()">Cancel</button></div>`);
+  $("#se_c").value = i.category;
+  $("#st_edit").scrollIntoView({ behavior: "smooth" });
+}
+async function stSave(id) {
+  const name = v("se_n").trim(), q = Math.floor(num(v("se_q"))), u = num(v("se_u")), p = num(v("se_p"));
+  if (!name || !(p > 0) || q < 0 || u < 0) return alert("Enter a name, quantity, cost and selling price.");
+  try {
+    await db.runTransaction(async tx => {
+      const ref = db.doc("store/" + id), i = (await tx.get(ref)).data();
+      const available = num(i.available) + q - num(i.produced);
+      if (available < 0) throw new Error("Quantity produced cannot be less than the " + (num(i.produced) - num(i.available)) + " already gone from stock.");
+      tx.update(ref, { name, category: v("se_c"), produced: q, available, price: p });
+      tx.set(db.doc("storeCost/" + id), { unitCost: u });
+    });
+    toast("Item updated", true);
+    go("store");
+  } catch (e) { oops(e); }
+}
+stMore = async function (id) {
+  const n = Math.floor(+prompt("How many NEW units were produced?"));
+  if (!(n > 0)) return;
+  const c = prompt("Cost of producing EACH new unit (₦)", ST.cost[id] || 0);
+  if (c === null || !(+c >= 0)) return;
+  try {
+    await db.runTransaction(async tx => {
+      const ref = db.doc("store/" + id), cref = db.doc("storeCost/" + id);
+      const i = (await tx.get(ref)).data(), k = (await tx.get(cref)).data() || {};
+      const total = num(i.produced) + n;
+      tx.update(ref, { produced: total, available: num(i.available) + n });
+      tx.set(cref, { unitCost: Math.round((num(k.unitCost) * num(i.produced) + +c * n) / total * 100) / 100 });
+    });
+    go("store");
+  } catch (e) { oops(e); }
+};
+{ const f = V.store; V.store = async function () {
+  await f.apply(this, arguments);
+  mainEl.querySelectorAll('button[onclick^="stMore"]').forEach(b => b.insertAdjacentHTML("afterend", ` <button data-id="${esc(b.dataset.id)}" onclick="stEdit(this.dataset.id)">✏️ Edit item</button>`));
+}; }
+
+/* ---------- Attendance: staff statuses + Permitted (no fine) ---------- */
+drawRoll = function () {
+  const q = v("r_f").toLowerCase(), canEnrol = me.role !== "teacher", staff = ROLL.kind === "staff";
+  const count = s => ROLL.ppl.filter(p => (ROLL.rec[p.id] || {}).status === s).length;
+  const shown = ROLL.ppl.filter(p => (p.name + " " + p.cls).toLowerCase().includes(q));
+  const btn = (id, s) => `<button class="g" onclick="markAtt('${id}','${s}').then(drawRoll)">${s}</button>`;
+  const marked = ["Present", "Late", "Permitted", "Absent"].reduce((a, s) => a + count(s), 0);
+  $("#r_list").innerHTML = `<p><b>${ROLL.ppl.length}</b> listed · <span class="green">${count("Present")} present</span> · ${count("Late")} late · ${count("Permitted")} permitted · <span class="red">${count("Absent")} absent</span> · ${ROLL.ppl.length - marked} not marked</p><button class="g" onclick="markRest()">Mark unmarked as Absent</button><table><tr><th>Name</th><th>${staff ? "Position" : "Class"}</th><th>Bio ID</th><th>Status</th><th>Time</th><th></th></tr>${shown.map(p => {
+    const r = ROLL.rec[p.id];
+    return `<tr><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${p.bio ? esc(p.bio) : canEnrol ? `<input id="bi_${p.id}" style="width:70px;margin:0" placeholder="ID"><button class="g" onclick="setBio('${p.id}')">Set</button>` : "-"}</td><td class="${r ? r.status === "Absent" ? "red" : "green" : ""}">${r ? esc(r.status) : "-"}</td><td>${r ? esc(r.time || "") : ""}</td><td>${p.fp ? `<button onclick="fpCheckMark('${p.id}')">👆 Scan</button> ` : canEnrol ? `<button class="g" onclick="enrolFP('${p.id}')">Enrol finger</button> ` : ""}${btn(p.id, "Present")} ${btn(p.id, "Late")} ${btn(p.id, "Permitted")} ${btn(p.id, "Absent")}</td></tr>`;
+  }).join("")}</table>`;
+};
+{ const f = markAtt; markAtt = async function (id, status, time) {
+  if (status !== "Permitted") return f.apply(this, arguments);
+  const p = ROLL.ppl.find(x => x.id === id);
+  if (!p) return;
+  const rec = { uid: id, name: p.name, kind: ROLL.kind, date: ROLL.d, time: "-", status, fine: 0, markedBy: me.name, by: me.uid, at: Date.now() };
+  try {
+    await db.doc("attendance/" + ROLL.d + "_" + id).set(rec);
+    ROLL.rec[id] = rec;
+  } catch (e) { oops(e); }
+}; }
+
+/* ---------- Payroll: auto prepare -> Head approves -> Mark paid -> spreadsheet ---------- */
+async function payData(month) {
+  const [staff, pay, loans, slips, att, set_] = await Promise.all([list("staff"), col("pay"), col("staffLoans"), col("payroll", ["month", "==", month]), col("attendance", ["kind", "==", "staff"]), db.doc("settings/payroll").get()]);
+  PR_ = { month, staff: staff.sort((a, b) => (a.name || "").localeCompare(b.name || "")), pay: Object.fromEntries(pay.map(x => [x.id, x])), loans, slips: Object.fromEntries(slips.map(x => [x.staffId, x])), day: set_.exists && num(set_.data().day) || 28, att };
+  const [y, m] = month.split("-").map(Number);
+  PR_.due = month + "-" + String(Math.min(PR_.day, new Date(y, m, 0).getDate())).padStart(2, "0");
+}
+async function payPrepare() {
+  const month = PR_.month;
+  if (month > monthNow()) return;
+  const batch = db.batch(), reached = today() >= PR_.due;
+  let writes = 0, sent = 0;
+  PR_.staff.filter(s => PR_.pay[s.id]).slice(0, 400).forEach(s => {
+    const old = PR_.slips[s.id];
+    if (old && (old.status === "Paid" || old.status === "Approved")) return;
+    let slip = calcSlip(s, month, PR_.att);
+    const fine = slip.attendanceFines;
+    if (fine && old && old.fineDecision && old.fineAmount === fine) {
+      if (old.fineDecision === "waive") slip = calcSlip(s, month, []);
+      slip.fineDecision = old.fineDecision;
+      slip.fineAmount = fine;
+    }
+    slip.pendingFine = fine && !slip.fineDecision ? fine : 0;
+    slip.status = reached ? "Pending" : "Draft";
+    if (reached && (!old || old.status !== "Pending")) sent++;
+    PR_.slips[s.id] = slip;
+    batch.set(db.doc("payroll/" + month + "_" + s.id), slip);
+    writes++;
+  });
+  if (writes) await batch.commit();
+  if (sent) {
+    const heads = uniq([OWNER_UID, ...await staffIds(["head"])]);
+    await Promise.all(heads.map(h => pushTo(h, "💼 Salaries for " + month + " are ready. Please clear absence fines and approve.")));
+  }
+}
+V.payroll = async function () {
+  if (!HR.includes(me.role) && !isHead()) return set('<div class="card">You are not allowed to open Payroll.</div>');
+  await migrateSalaries();
+  await payData(PR_.month || monthNow());
+  await payPrepare();
+  const month = PR_.month, slips = Object.values(PR_.slips), head = isHead();
+  const sum = a => a.reduce((t, x) => t + num(x.net), 0);
+  const paid = slips.filter(x => x.status === "Paid"), pending = slips.filter(x => x.status === "Pending");
+  const action = (s, sl) => {
+    const k = `data-id="${esc(s.id)}"`;
+    if (sl.status === "Paid") return '<span class="green">Paid</span>';
+    if (sl.status === "Approved") return `<span class="green">Approved</span> <button ${k} onclick="prPay(this.dataset.id,this)">Mark paid</button>`;
+    if (sl.status !== "Pending") return "Waiting for pay day";
+    if (!head) return "Awaiting Head Of School";
+    if (sl.pendingFine) return `<button ${k} onclick="prFine(this.dataset.id,'deduct')">Deduct fine</button> <button class="g" ${k} onclick="prFine(this.dataset.id,'waive')">Clear (waive) fine</button>`;
+    return `<button ${k} onclick="prApprove([this.dataset.id])">Approve</button>`;
+  };
+  set(`<div class="welcome"><div><h3>Pay day: ${new Date(PR_.due + "T12:00").toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" })}</h3><p>${today() >= PR_.due ? pending.length + " awaiting approval" : "Salaries will be sent for approval on pay day"}</p></div></div>
+  <div class="grid"><div class="card stat"><span>Payroll this month</span><b>${money(sum(slips))}</b></div><div class="card stat"><span>Paid</span><b class="green">${money(sum(paid))}</b></div><div class="card stat"><span>Still to pay</span><b class="red">${money(sum(slips) - sum(paid))}</b></div></div>
+  <div class="card"><div class="row"><label>Payroll month<input type="month" value="${month}" max="${monthNow()}" onchange="PR_.month=this.value;go('payroll')"></label><label>Salary pay day of every month<input id="pr_day" type="number" min="1" max="31" value="${PR_.day}"></label><button onclick="prDay()" style="align-self:end">Change pay day</button></div></div>
+  <div class="card"><h3>Salaries</h3>${head && pending.length ? `<button onclick="prApprove()">✅ Approve all (with fines cleared)</button> ` : ""}<button class="g" onclick="prSheet(false)">⬇ Salary spreadsheet</button><table><tr><th>Staff</th><th>Basic</th><th>Allowance</th><th>Absence fines</th><th>Loan repayment</th><th>Net pay</th><th></th></tr>${PR_.staff.map(s => {
+    const sl = PR_.slips[s.id], k = `data-id="${esc(s.id)}"`;
+    return `<tr><td>${esc(s.name)}<br><small class="mut">${esc(RL[s.role] || "")}</small></td>${sl ? `<td>${money(sl.basic)}</td><td>${money(sl.allowance)}</td><td class="red">${money(sl.attendanceFines)}${sl.fineDecision === "waive" ? `<br><small>${money(sl.fineAmount)} waived</small>` : ""}</td><td class="red">${money(sl.items.reduce((t, x) => t + x.amount, 0))}</td><td><b>${money(sl.net)}</b></td><td>${action(s, sl)} <button class="g" ${k} onclick="prSlip(PR_.slips[this.dataset.id])">Payslip</button>` : '<td colspan="5" class="mut">Salary not set</td><td>'} <button class="g" ${k} onclick="prSet(this.dataset.id)">Set salary</button></td></tr>`;
+  }).join("")}</table></div>
+  <div class="card"><h3>Give a loan or record a fine</h3><div class="row"><select id="ln_s">${PR_.staff.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")}</select><select id="ln_t"><option value="loan">Loan</option><option value="fine">Fine</option></select><input id="ln_a" type="number" min="1" placeholder="Amount (₦)" oninput="lnPlan()"><input id="ln_p" type="number" min="1" max="100" value="10" placeholder="% of basic per month" oninput="lnPlan()"></div><input id="ln_r" maxlength="150" placeholder="Reason"><p id="ln_plan" class="green"></p><button onclick="lnSave()">Save</button></div>
+  <div class="card"><h3>Loans and fines</h3><table><tr><th>Staff</th><th>Type</th><th>Amount</th><th>Balance</th><th>% per month</th><th>Reason</th><th>Status</th></tr>${PR_.loans.sort((a, b) => b.at - a.at).map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.type)}</td><td>${money(l.amount)}</td><td>${money(l.balance)}</td><td>${l.percent}%</td><td>${esc(l.reason)}</td><td>${esc(l.status)}</td></tr>`).join("") || "<tr><td>None.</td></tr>"}</table></div>`);
+};
+async function prFine(id, decision) {
+  if (!isHead()) return alert("Only the Head Of School can clear absence fines.");
+  const s = PR_.staff.find(x => x.id === id), old = PR_.slips[id], fine = old.pendingFine;
+  const slip = decision === "waive" ? calcSlip(s, PR_.month, []) : { ...old };
+  Object.assign(slip, { fineDecision: decision, fineAmount: fine, pendingFine: 0, status: "Pending" });
+  try {
+    await db.doc("payroll/" + PR_.month + "_" + id).set(slip);
+    go("payroll");
+  } catch (e) { oops(e); }
+}
+async function prApprove(ids) {
+  if (!isHead()) return alert("Only the Head Of School can approve salaries.");
+  const ok = Object.values(PR_.slips).filter(x => x.status === "Pending" && !x.pendingFine && (!ids || ids.includes(x.staffId)));
+  if (!ok.length) return alert("Clear the absence fines first.");
+  if (!confirm("Approve " + ok.length + " salary payment(s), total " + money(ok.reduce((t, x) => t + x.net, 0)) + "?")) return;
+  try {
+    const b = db.batch();
+    ok.forEach(x => b.update(db.doc("payroll/" + x.month + "_" + x.staffId), { status: "Approved", approvedBy: me.name, approvedAt: Date.now() }));
+    await b.commit();
+    await notify("Salaries approved for " + PR_.month);
+    await Promise.all((await leaders()).map(u => pushTo(u, "✅ Salaries for " + PR_.month + " approved. They can now be marked paid.")));
+    go("payroll");
+  } catch (e) { oops(e); }
+}
+async function prSheet(send) {
+  const month = PR_.month, slips = Object.values(PR_.slips).sort((a, b) => a.name.localeCompare(b.name));
+  const rows = [["Staff", "Month", "Basic", "Allowance", "Absence fines", "Loan repayment", "Net pay", "Status"], ...slips.map(x => [x.name, x.month, x.basic, x.allowance, x.attendanceFines, x.items.reduce((t, i) => t + i.amount, 0), x.net, x.status]), ["TOTAL", "", "", "", "", "", slips.reduce((t, x) => t + x.net, 0), ""]];
+  const file = "salaries-" + month + ".csv";
+  saveCSV(file, rows);
+  if (!send) return;
+  if (!SCHOOL.email) return toast("Downloaded. Set the school e-mail address to have it e-mailed too.", false);
+  const csv = "\uFEFF" + rows.map(r => r.map(csvC).join(",")).join("\r\n");
+  const r = await sendMail({ kind: "finreport", to: SCHOOL.email, subject: "Salaries " + month, html: mailShell(`<p>The paid salary sheet for <b>${esc(month)}</b> is attached.</p>`), attachments: [{ name: file, type: "text/csv", data: b64utf8(csv) }] });
+  toast(r.ok ? "Salary sheet downloaded and e-mailed to " + SCHOOL.email : "Downloaded, but not e-mailed: " + r.error, !!r.ok);
+}
+{ const f = prPay; prPay = async function (id) {
+  const sl = PR_.slips[id];
+  if (!sl || sl.status !== "Approved") return alert("The Head Of School must approve this salary first.");
+  const month = sl.month;
+  await f.apply(this, arguments);
+  const all = await col("payroll", ["month", "==", month]);
+  if (all.some(x => x.staffId === id && x.status === "Paid") && all.every(x => x.status === "Paid")) {
+    PR_.slips = Object.fromEntries(all.map(x => [x.staffId, x]));
+    PR_.month = month;
+    await prSheet(true);
+  }
+}; }
+async function payAuto() {
+  if (!me || !HR.includes(me.role)) return;
+  try {
+    PR_.month = monthNow();
+    await payData(PR_.month);
+    if (today() >= PR_.due) await payPrepare();
+  } catch (e) { console.warn("payroll auto", e.code || e.message); }
+}
+
+/* ---------- Budget vs actual + download ---------- */
+let BVA = [];
+{ const f = V.budget; V.budget = async function () {
+  await f.apply(this, arguments);
+  if (!HR.includes(me.role)) return;
+  const ses = BG.ses, per = BG.term, terms = per === "Full session" ? TRIS : [per];
+  const [docs, fees, exps] = await Promise.all([Promise.all(terms.map(t => db.doc("budgets/" + bgId(ses, t)).get())), list1("fees"), list1("expenses")]);
+  const mine = x => nrm(x.session) === nrm(ses) && terms.includes(x.term);
+  BVA = [["Type", "Category", "Planned", "Actual", "Difference", "Comment"]];
+  const part = (kind, key, cats, rows, field) => cats.forEach(c => {
+    const plan = docs.reduce((t, d) => t + num(d.exists && (d.data()[key] || {})[c]), 0);
+    const real = rows.filter(mine).filter(x => (cats.includes(x[field]) ? x[field] : "Other") === c).reduce((t, x) => t + num(x.amount), 0);
+    if (!plan && !real) return;
+    const note = !plan ? "Not in budget" : kind === "Income" ? (real >= plan ? "Target met" : "Below target") : (real > plan ? "Over budget" : "Within budget");
+    BVA.push([kind, c, plan, real, real - plan, note]);
+  });
+  part("Income", "inc", INC, fees.map(x => x.type === "Tuition" ? { ...x, type: "School Fee" } : x), "type");
+  part("Spending", "exp", EXP_CATS, exps, "category");
+  mainEl.insertAdjacentHTML("beforeend", `<div class="card"><h3>Budget vs actual: ${esc(per)} ${esc(ses)}</h3><table>${BVA.map((r, i) => `<tr>${r.map(c => i ? `<td>${typeof c === "number" ? money(c) : esc(c)}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</table><button onclick="saveCSV('budget-'+BG.ses.replace(/\\//g,'-')+'-'+BG.term.replace(/ /g,'-')+'.csv',BVA)">⬇ Download budget</button></div>`);
+}; }
+
+/* ---------- E-mail: school name, reply-to, search, events and announcements ---------- */
+{ const f = sendMail; sendMail = function (m) {
+  const x = { ...m, fromName: "CODA - City Of David Academy", replyTo: SCHOOL.email || undefined };
+  if (x.subject && !/^CODA\b/.test(x.subject)) x.subject = "CODA: " + x.subject;
+  return f(x);
+}; }
+{ const f = mailShell; mailShell = function (body) {
+  return f(body + `<p style="margin-top:18px"><a href="${PORTAL_HOME}?reply=1" style="background:#0b1c4d;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Reply to the school in the portal</a></p>`).replace(/src="data:[^"]*"/, `src="${PORTAL_HOME}logo.png"`);
+}; }
+{ const f = V.mail; V.mail = async function () {
+  await f.apply(this, arguments);
+  const sel = $("#em_a");
+  if (!sel) return;
+  const all = [...sel.options].map(o => [o.value, o.text]);
+  const find = document.createElement("input");
+  find.placeholder = "🔎 Search a parent: type the pupil's name or class";
+  find.oninput = () => {
+    const q = find.value.trim().toLowerCase();
+    const hits = all.filter(([val, text]) => {
+      const s = ML.find(x => "s:" + x.id === val);
+      return !q || (text + " " + (s ? s.class + " " + s.regNo + " " + s.guardianEmail : "")).toLowerCase().includes(q);
+    });
+    sel.innerHTML = hits.map(([val, text]) => `<option value="${esc(val)}">${esc(text)}</option>`).join("");
+    if (q && hits.length) emCount(); else $("#em_n").textContent = q ? "No parent found." : "";
+  };
+  sel.parentNode.insertAdjacentElement("beforebegin", find);
+}; }
+{ const f = emSend; emSend = async function () {
+  if (!v("em_a")) return alert("Choose a parent first.");
+  return f.apply(this, arguments);
+}; }
+async function mailParents(pupils, subject, html) {
+  const to = parentMails(pupils);
+  if (!to.length) return toast("No parent e-mail addresses on file.", false);
+  let sent = 0, error = "";
+  toast("E-mailing " + to.length + " parent(s). Keep this page open.", true);
+  for (const m of to) {
+    const r = await sendMail({ kind: "notice", to: m, subject, html });
+    if (r.ok) sent++;
+    else { error = r.error; if (/limit|set up|reach/.test(error)) break; }
+  }
+  toast("E-mailed " + sent + " of " + to.length + " parent(s)." + (error ? " Problem: " + error : ""), sent === to.length);
+}
+addEvent = async function () {
+  const title = v("ev_n"), date = v("ev_d"), type = v("ev_t");
+  if (!title || !date) return alert("Enter title and date.");
+  try { await add("events", { type, title, date }); } catch (e) { return oops(e); }
+  go("events");
+  try { await mailParents(await list("students"), type + ": " + title, mailShell(`<h3>${esc(title)}</h3><p>${esc(type)} on <b>${esc(date)}</b></p>`)); } catch (e) { oops(e); }
+};
+postNews = async function () {
+  const aud = v("aud"), cls = aud === "class" ? v("aud_c") : "", title = v("ann_t"), body = v("ann_b");
+  if (!title || !body) return alert("Enter a title and message.");
+  if (aud === "class" && !cls) return alert("Choose the class.");
+  const a = { audience: aud, title, body };
+  if (cls) a.targetClass = cls;
+  try {
+    await add("announcements", a);
+    await notify("New announcement for " + (cls || aud) + ": " + title);
+  } catch (e) { return alert("Could not publish: " + (e.code || e.message)); }
+  go("news");
+  if (aud === "staff") return;
+  try {
+    const pupils = await list("students");
+    await mailParents(cls ? pupils.filter(p => p.class === cls) : pupils, title, mailShell(`<h3>${esc(title)}</h3><p style="white-space:pre-line">${esc(body)}</p>`));
+  } catch (e) { oops(e); }
+};
+
+/* ---------- After sign-in ---------- */
+{ const f = enter; enter = async function (u) {
+  await f.apply(this, arguments);
+  if (!auth.currentUser || !me) return;
+  await loadCampuses();
+  if (isHead() && !side.querySelector('a[data-k="payroll"]'))
+    side.insertAdjacentHTML("beforeend", `<a data-k="payroll" onclick="go('payroll')">💼 Payroll &amp; HR</a>`);
+  if (new URLSearchParams(location.search).get("reply") && side.querySelector('a[data-k="msg"]')) go("msg");
+  payAuto();
+}; }
+
+/* ---------- Install on home screen ---------- */
+let INSTALL = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALL = e; installBar(); });
+window.addEventListener("appinstalled", () => $("#instBar")?.remove());
+function installBar() {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (IN_GAS || standalone || (!INSTALL && !ios)) return;
+  $("#instBar")?.remove();
+  const d = document.createElement("div");
+  d.id = "instBar";
+  d.innerHTML = INSTALL
+    ? `<span>Add the CODA app to your home screen</span><button id="instGo">Install</button><button class="g" id="instNo">✕</button>`
+    : `<span>To install: open in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b></span><button class="g" id="instNo">✕</button>`;
+  document.body.appendChild(d);
+  $("#instNo").onclick = () => d.remove();
+  if (INSTALL) $("#instGo").onclick = async () => { const p = INSTALL; INSTALL = null; d.remove(); p.prompt(); await p.userChoice; };
+}
+installBar();
+if (!IN_GAS && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+loadCampuses();
+</script>
 </body></html>
