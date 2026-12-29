@@ -381,7 +381,8 @@ th{background:#0b1c4d;color:#f1dca7!important;font-weight:600}
 /* ===== CODA update: campuses, login, install, store, payroll, attendance, budget, e-mail ===== */
 const PORTAL_HOME = "https://cityofdavidacademy-collab.github.io/city-of-david-academy/";
 const IN_GAS = /google/.test(location.host);
-const isHead = () => !!me && (OWNER || me.role === "head");
+// Management who may deduct or waive fines and approve salaries
+const isHead = () => !!me && (OWNER || ["proprietor", "admin", "chairman", "administrator", "principal", "head"].includes(me.role));
 const validMail = m => /^\S+@\S+\.\S+$/.test(m);
 const parentMails = list_ => uniq(list_.map(s => (s.guardianEmail || "").trim().toLowerCase())).filter(validMail);
 
@@ -582,7 +583,7 @@ async function payPrepare() {
   if (writes) await batch.commit();
   if (sent) {
     const heads = uniq([OWNER_UID, ...await staffIds(["head"])]);
-    await Promise.all(heads.map(h => pushTo(h, "💼 Salaries for " + month + " are ready. Please clear absence fines and approve.")));
+    await Promise.all(heads.map(h => pushTo(h, "💼 Salaries for " + month + " are ready. Please review absence fines and approve.")));
   }
 }
 V.payroll = async function () {
@@ -597,15 +598,17 @@ V.payroll = async function () {
     const k = `data-id="${esc(s.id)}"`;
     if (sl.status === "Paid") return '<span class="green">Paid</span>';
     if (sl.status === "Approved") return `<span class="green">Approved</span> <button ${k} onclick="prPay(this.dataset.id,this)">Mark paid</button>`;
-    if (sl.status !== "Pending") return "Waiting for pay day";
-    if (!head) return "Awaiting Head Of School";
-    if (sl.pendingFine) return `<button ${k} onclick="prFine(this.dataset.id,'deduct')">Deduct fine</button> <button class="g" ${k} onclick="prFine(this.dataset.id,'waive')">Clear (waive) fine</button>`;
-    return `<button ${k} onclick="prApprove([this.dataset.id])">Approve</button>`;
+    const fine = sl.pendingFine || sl.fineAmount || sl.attendanceFines;
+    const pick = (d, label) => `<button class="${sl.fineDecision === d ? "" : "g"}" ${k} onclick="prFine(this.dataset.id,'${d}')">${sl.fineDecision === d ? "✓ " : ""}${label}</button> `;
+    const choose = head && fine ? pick("deduct", "Deduct fine") + pick("waive", "Waive fine") : "";
+    if (sl.status !== "Pending") return choose + "Waiting for pay day";
+    if (!head) return "Awaiting Management";
+    return choose + `<button ${k} onclick="prApprove([this.dataset.id])">Approve</button>`;
   };
   set(`<div class="welcome"><div><h3>Pay day: ${new Date(PR_.due + "T12:00").toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" })}</h3><p>${today() >= PR_.due ? pending.length + " awaiting approval" : "Salaries will be sent for approval on pay day"}</p></div></div>
   <div class="grid"><div class="card stat"><span>Payroll this month</span><b>${money(sum(slips))}</b></div><div class="card stat"><span>Paid</span><b class="green">${money(sum(paid))}</b></div><div class="card stat"><span>Still to pay</span><b class="red">${money(sum(slips) - sum(paid))}</b></div></div>
   <div class="card"><div class="row"><label>Payroll month<input type="month" value="${month}" max="${monthNow()}" onchange="PR_.month=this.value;go('payroll')"></label><label>Salary pay day of every month<input id="pr_day" type="number" min="1" max="31" value="${PR_.day}"></label><button onclick="prDay()" style="align-self:end">Change pay day</button></div></div>
-  <div class="card"><h3>Salaries</h3>${head && pending.length ? `<button onclick="prApprove()">✅ Approve all (with fines cleared)</button> ` : ""}<button class="g" onclick="prSheet(false)">⬇ Salary spreadsheet</button><table><tr><th>Staff</th><th>Basic</th><th>Allowance</th><th>Absence fines</th><th>Loan repayment</th><th>Net pay</th><th></th></tr>${PR_.staff.map(s => {
+  <div class="card"><h3>Salaries</h3>${head && pending.length ? `<button onclick="prApprove()">✅ Approve all</button> ` : ""}<button class="g" onclick="prSheet(false)">⬇ Salary spreadsheet</button><table><tr><th>Staff</th><th>Basic</th><th>Allowance</th><th>Absence fines</th><th>Loan repayment</th><th>Net pay</th><th></th></tr>${PR_.staff.map(s => {
     const sl = PR_.slips[s.id], k = `data-id="${esc(s.id)}"`;
     return `<tr><td>${esc(s.name)}<br><small class="mut">${esc(RL[s.role] || "")}</small></td>${sl ? `<td>${money(sl.basic)}</td><td>${money(sl.allowance)}</td><td class="red">${money(sl.attendanceFines)}${sl.fineDecision === "waive" ? `<br><small>${money(sl.fineAmount)} waived</small>` : ""}</td><td class="red">${money(sl.items.reduce((t, x) => t + x.amount, 0))}</td><td><b>${money(sl.net)}</b></td><td>${action(s, sl)} <button class="g" ${k} onclick="prSlip(PR_.slips[this.dataset.id])">Payslip</button>` : '<td colspan="5" class="mut">Salary not set</td><td>'} <button class="g" ${k} onclick="prSet(this.dataset.id)">Set salary</button></td></tr>`;
   }).join("")}</table></div>
@@ -613,23 +616,30 @@ V.payroll = async function () {
   <div class="card"><h3>Loans and fines</h3><table><tr><th>Staff</th><th>Type</th><th>Amount</th><th>Balance</th><th>% per month</th><th>Reason</th><th>Status</th></tr>${PR_.loans.sort((a, b) => b.at - a.at).map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.type)}</td><td>${money(l.amount)}</td><td>${money(l.balance)}</td><td>${l.percent}%</td><td>${esc(l.reason)}</td><td>${esc(l.status)}</td></tr>`).join("") || "<tr><td>None.</td></tr>"}</table></div>`);
 };
 async function prFine(id, decision) {
-  if (!isHead()) return alert("Only the Head Of School can clear absence fines.");
-  const s = PR_.staff.find(x => x.id === id), old = PR_.slips[id], fine = old.pendingFine;
-  const slip = decision === "waive" ? calcSlip(s, PR_.month, []) : { ...old };
-  Object.assign(slip, { fineDecision: decision, fineAmount: fine, pendingFine: 0, status: "Pending" });
+  if (!isHead()) return alert("Only Management can deduct or waive fines.");
+  const s = PR_.staff.find(x => x.id === id), old = PR_.slips[id];
+  if (!s || !old || old.status === "Approved" || old.status === "Paid") return;
+  const full = calcSlip(s, PR_.month, PR_.att);
+  const slip = decision === "waive" ? calcSlip(s, PR_.month, []) : full;
+  Object.assign(slip, { fineDecision: decision, fineAmount: full.attendanceFines, pendingFine: 0, status: old.status });
   try {
     await db.doc("payroll/" + PR_.month + "_" + id).set(slip);
+    toast(decision === "waive" ? "Fine waived" : "Fine will be deducted", true);
     go("payroll");
   } catch (e) { oops(e); }
 }
 async function prApprove(ids) {
-  if (!isHead()) return alert("Only the Head Of School can approve salaries.");
-  const ok = Object.values(PR_.slips).filter(x => x.status === "Pending" && !x.pendingFine && (!ids || ids.includes(x.staffId)));
-  if (!ok.length) return alert("Clear the absence fines first.");
-  if (!confirm("Approve " + ok.length + " salary payment(s), total " + money(ok.reduce((t, x) => t + x.net, 0)) + "?")) return;
+  if (!isHead()) return alert("Only Management can approve salaries.");
+  const ok = Object.values(PR_.slips).filter(x => x.status === "Pending" && (!ids || ids.includes(x.staffId)));
+  if (!ok.length) return alert("There is no salary waiting for approval.");
+  const undecided = ok.filter(x => x.pendingFine).length;
+  if (!confirm("Approve " + ok.length + " salary payment(s), total " + money(ok.reduce((t, x) => t + x.net, 0)) + "?" + (undecided ? "\n\nFines not waived will be deducted (" + undecided + " staff)." : ""))) return;
   try {
     const b = db.batch();
-    ok.forEach(x => b.update(db.doc("payroll/" + x.month + "_" + x.staffId), { status: "Approved", approvedBy: me.name, approvedAt: Date.now() }));
+    ok.forEach(x => b.update(db.doc("payroll/" + x.month + "_" + x.staffId), {
+      status: "Approved", approvedBy: me.name, approvedAt: Date.now(),
+      ...(x.pendingFine ? { fineDecision: "deduct", fineAmount: x.pendingFine, pendingFine: 0 } : {})
+    }));
     await b.commit();
     await notify("Salaries approved for " + PR_.month);
     await Promise.all((await leaders()).map(u => pushTo(u, "✅ Salaries for " + PR_.month + " approved. They can now be marked paid.")));
@@ -649,7 +659,7 @@ async function prSheet(send) {
 }
 { const f = prPay; prPay = async function (id) {
   const sl = PR_.slips[id];
-  if (!sl || sl.status !== "Approved") return alert("The Head Of School must approve this salary first.");
+  if (!sl || sl.status !== "Approved") return alert("Management must approve this salary first.");
   const month = sl.month;
   await f.apply(this, arguments);
   const all = await col("payroll", ["month", "==", month]);
@@ -802,6 +812,16 @@ body #loginBox .lcard{width:min(440px,calc(100vw - 24px))}
 .att-who{display:flex;align-items:center;gap:10px}
 .att-pic{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .att-scroll button{margin:2px;padding:7px 10px}`; document.head.appendChild(s); }
+
+/* No campus label at the top; Take Attendance sits just under Overview for management */
+{ const s = document.createElement("style"); s.textContent = "#campusChip{display:none!important}"; document.head.appendChild(s); }
+["proprietor", "admin", "chairman", "administrator", "principal", "head", "slt"].forEach(r => {
+  const m = MENU[r];
+  if (!m) return;
+  const i = m.findIndex(x => x.startsWith("roll:"));
+  if (i >= 0) m.splice(i, 1);
+  m.splice(m.findIndex(x => x.startsWith("mgmt:")) + 1, 0, "roll:Take Attendance");
+});
 
 /* Book store: only the administrator and management may add, change or delete items */
 [["stAdd"], ["stMore"], ["stPrice"], ["stDel"], ["stEdit"], ["stSave"]].forEach(([n]) => {
